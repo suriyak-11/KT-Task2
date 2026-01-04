@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Books</title>
+</head>
+<body>
+
+  <h2>Books</h2>
+  <ul id="books"></ul>
+
+  <script>
+    fetch("http://localhost:5000/books")
+      .then(res => res.json())
+      .then(data => {
+        const ul = document.getElementById("books");
+
+        data.forEach(b => {
+          const li = document.createElement("li");
+          li.textContent = `${b.title} by ${b.author} (${b.publishedYear})`;
+          ul.appendChild(li);
+        });
+      })
+      .catch(err => console.error(err));
+  </script>
+
+</body>
+</html>
